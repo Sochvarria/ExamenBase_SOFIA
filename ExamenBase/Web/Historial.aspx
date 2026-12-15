@@ -1,0 +1,2 @@
+﻿<%@ Page Language="C#" MasterPageFile="~/Web/Principal.Master" AutoEventWireup="true" CodeBehind="Historial.aspx.cs" Inherits="ExamenBase.Web.Historial" %>
+<asp:Content ContentPlaceHolderID="Cuerpo" runat="server"><div class="caja"><h1>Historial</h1><asp:GridView ID="tabla" runat="server" AutoGenerateColumns="true"><Columns><asp:HyperLinkField Text="Resultado" DataNavigateUrlFields="IntentoId" DataNavigateUrlFormatString="Notafinal.aspx?id={0}"/></Columns></asp:GridView></div></asp:Content>

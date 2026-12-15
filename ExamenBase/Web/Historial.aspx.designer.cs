@@ -1,0 +1,1 @@
+﻿namespace ExamenBase.Web { public partial class Historial { protected global::System.Web.UI.WebControls.GridView tabla; } }

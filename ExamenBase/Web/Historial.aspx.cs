@@ -1,0 +1,1 @@
+﻿using System; using System.Data; using ExamenBase.Negocio; namespace ExamenBase.Web { public partial class Historial:PaginaSegura { protected void Page_Load(object s,EventArgs e){if(!IsPostBack){tabla.DataSource=ExamenNegocio.Historial(UsuarioActual.UsuarioId);tabla.DataBind();}} } }

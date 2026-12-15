@@ -1,0 +1,31 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Principal.Master.cs" Inherits="ExamenBase.Web.Principal" %>
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Examen</title>
+    <link href="~/Web/estilos.css" rel="stylesheet" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <nav class="barra">
+            <span class="logo">Examen</span>
+            <asp:PlaceHolder ID="phMenu" runat="server">
+                <a href="Inicio.aspx">Inicio</a><a href="Examen.aspx">Examen</a><a href="Historial.aspx">Historial</a>
+                <asp:HyperLink ID="lnkRoles" runat="server" NavigateUrl="~/Web/Roles.aspx">Roles</asp:HyperLink>
+                <asp:HyperLink ID="lnkTipos" runat="server" NavigateUrl="~/Web/Tipo.aspx">Tipo</asp:HyperLink>
+                <asp:HyperLink ID="lnkPersonas" runat="server" NavigateUrl="~/Web/Personas.aspx">Personas</asp:HyperLink>
+                <asp:HyperLink ID="lnkUsuarios" runat="server" NavigateUrl="~/Web/Usuarios.aspx">Usuarios</asp:HyperLink>
+                <asp:HyperLink ID="lnkPreguntas" runat="server" NavigateUrl="~/Web/Preguntas.aspx">Preguntas</asp:HyperLink>
+                <span class="espacio"></span>
+                <asp:Label ID="lblUsuario" runat="server" CssClass="quien"></asp:Label>
+                <asp:LinkButton ID="btnSalir" runat="server" OnClick="btnSalir_Click">Salir</asp:LinkButton>
+            </asp:PlaceHolder>
+        </nav>
+        <div class="pagina">
+            <asp:ContentPlaceHolder ID="Cuerpo" runat="server"></asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>

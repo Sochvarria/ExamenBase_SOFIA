@@ -1,0 +1,2 @@
+﻿<%@ Page Language="C#" MasterPageFile="~/Web/Principal.Master" AutoEventWireup="true" CodeBehind="Notafinal.aspx.cs" Inherits="ExamenBase.Web.Notafinal" %>
+<asp:Content ContentPlaceHolderID="Cuerpo" runat="server"><div class="caja"><h1>Resultado</h1><asp:Label ID="msg" runat="server"/><asp:GridView ID="tabla" runat="server"/><p><a href="Historial.aspx">Ver historial</a></p></div></asp:Content>
