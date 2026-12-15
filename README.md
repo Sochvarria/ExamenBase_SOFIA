@@ -58,14 +58,6 @@ El banco inicial contiene 20 preguntas. `Intento` registra usuario, inicio, fin 
 
 Los procedimientos principales son `pa_Examen_Iniciar`, `pa_Examen_Pregunta`, `pa_Examen_GuardarRespuesta`, `pa_Examen_Conteo`, `pa_Examen_Finalizar`, `pa_Examen_Resultado` y `pa_Intento_Historial`. El historial recibe el usuario y consulta su rol en SQL Server; la versión anterior requería un parámetro adicional `@EsAdmin`.
 
-## Variante asignada
-
-No se ha comunicado la variante específica en la información disponible. Completar esta sección con la asignación real del profesor antes de entregar; no se afirma que una variante particular esté implementada.
-
-## Uso de inteligencia artificial
-
-Se utilizó ChatGPT para analizar requisitos y errores, generar y adaptar fragmentos y módulos de C# y SQL, revisar la integración del motor, corregir la codificación HTML y redactar documentación. El equipo debe revisar las soluciones, comprobar su ejecución y poder explicar y modificar el código durante la defensa.
-
 ## Verificación final antes de entregar
 
 - [ ] Ejecutar el SQL definitivo en una instancia limpia y comprobar que incluye las últimas correcciones locales.
