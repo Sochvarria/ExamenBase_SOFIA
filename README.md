@@ -58,13 +58,3 @@ El banco inicial contiene 20 preguntas. `Intento` registra usuario, inicio, fin 
 
 Los procedimientos principales son `pa_Examen_Iniciar`, `pa_Examen_Pregunta`, `pa_Examen_GuardarRespuesta`, `pa_Examen_Conteo`, `pa_Examen_Finalizar`, `pa_Examen_Resultado` y `pa_Intento_Historial`. El historial recibe el usuario y consulta su rol en SQL Server; la versión anterior requería un parámetro adicional `@EsAdmin`.
 
-## Verificación final antes de entregar
-
-- [ ] Ejecutar el SQL definitivo en una instancia limpia y comprobar que incluye las últimas correcciones locales.
-- [ ] Probar las cuatro operaciones de cada CRUD, validaciones y restricciones de eliminación.
-- [ ] Probar navegación, cambio de respuesta, nota, resultado e historial de ambos roles.
-- [ ] Verificar aislamiento entre estudiantes, bloqueo de intentos finalizados y acceso sin sesión.
-- [ ] Comprobar diseño móvil y eliminar mensajes técnicos de depuración.
-- [ ] Confirmar variante, credenciales de prueba e historial real de GitHub.
-
-La versión local posterior a los cambios manuales no se ha auditado íntegramente; esta lista distingue implementación de validación.
