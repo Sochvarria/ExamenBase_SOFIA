@@ -1,60 +1,65 @@
-# Plataforma de exámenes | Programación 2
+# Plataforma de exámenes | Programación II
 
-Aplicación web para administrar preguntas y realizar exámenes, desarrollada con ASP.NET Web Forms, C#, .NET Framework 4.7.2 y SQL Server.
+## Descripción del proyecto
 
-## Funcionalidades
+Este proyecto corresponde al examen final del curso de Programación II. Consiste en una aplicación web que permite administrar un banco de preguntas, gestionar usuarios y realizar exámenes con calificación automática.
 
-- Inicio y cierre de sesión con roles de administrador y estudiante.
-- Administración de roles, tipos, personas, usuarios, preguntas y opciones de respuesta.
-- Examen con navegación Anterior/Siguiente y recuperación de la respuesta seleccionada.
-- Calificación de 0 a 100, resultado detallado e historial de intentos.
-- Interfaz con página maestra y hoja de estilos externa en tonos rosados.
+El proyecto fue desarrollado de manera individual debido a inconvenientes en la organización del equipo de trabajo.
 
-El inicio de sesión, el inicio del examen y la visualización de preguntas se han comprobado durante las pruebas locales comunicadas. Las demás funcionalidades están implementadas en la versión revisada, pero requieren pruebas finales.
+Durante su desarrollo, realicé modificaciones en la estructura original del sistema, la base de datos, la arquitectura, la seguridad y la interfaz gráfica, con el propósito de mejorar su funcionamiento y organización.
 
-## Requisitos e instalación
+## Tecnologías utilizadas
 
-1. Instalar Visual Studio con desarrollo ASP.NET y .NET Framework 4.7.2, SQL Server Express, SSMS e IIS Express.
-2. En una instancia de prueba limpia, abrir y ejecutar `BaseDatos/ExamenDB.sql` en SSMS. **Advertencia:** el script contiene `DROP DATABASE ExamenBaseDB`; no ejecutarlo sobre una base con datos que se deseen conservar.
-3. Si se está actualizando la instalación anterior, respaldar la base y utilizar `ActualizarMotorExamen.sql`, que incorpora las tablas históricas y los procedimientos del motor sin eliminar la base. Los intentos anteriores pueden carecer de detalle histórico.
-4. Abrir `ExamenBase.sln` en Visual Studio.
-5. Revisar `ExamenBase/Web.config`. La conexión local utilizada es:
+- ASP.NET Web Forms.
+- C#.
+- .NET Framework 4.7.2.
+- SQL Server Express.
+- SQL Server Management Studio (SSMS).
+- Visual Studio.
+- HTML y CSS.
+- Git y GitHub.
 
-```xml
-<add name="ExamenBaseDB" connectionString="Data Source=.\SQLEXPRESS;Initial Catalog=ExamenBaseDB;Integrated Security=True" providerName="System.Data.SqlClient" />
-```
+## Funcionalidades del sistema
 
-6. Ajustar el nombre de servidor si corresponde y ejecutar con F5 mediante IIS Express.
-7. En una instalación nueva, el usuario de demostración documentado es `admin@examen.cr` con clave `Admin2026*`. Cambiar la clave de demostración y crear un estudiante desde administración. En una base existente utilizar las credenciales vigentes.
+### Administrador
 
-## Arquitectura
+- Inicio y cierre de sesión.
+- Administración de roles.
+- Administración de tipos.
+- Administración de personas.
+- Administración de usuarios.
+- Administración de preguntas y opciones de respuesta.
+- Consulta del historial general de exámenes.
+- Validación de datos y control de acceso según el rol.
 
-```mermaid
-flowchart TD
-    A[Web: ASPX y MasterPage] --> B[Negocio: reglas y calificación]
-    B --> C[Datos: acceso parametrizado]
-    C --> D[(SQL Server)]
-```
+### Estudiante
 
-- `Web/`: presentación, eventos, sesión, navegación y estilos.
-- `Negocio/`: validaciones, autenticación y cálculo de calificaciones.
-- `Datos/`: conexión y ejecución de procedimientos almacenados mediante parámetros.
-- `Modelos/`: entidades compartidas, como Usuario, Rol, Tipo y Resultado.
-- `BaseDatos/`: estructura, datos iniciales y procedimientos SQL.
+- Inicio y cierre de sesión.
+- Realización de exámenes.
+- Navegación entre preguntas mediante los botones Anterior y Siguiente.
+- Almacenamiento y recuperación de las respuestas seleccionadas.
+- Modificación de respuestas durante el examen.
+- Obtención de una calificación automática en escala de 0 a 100.
+- Visualización de resultados.
+- Consulta del historial personal de intentos.
 
-El flujo de Siguiente comienza en `Examen.aspx.cs`: se guarda la selección mediante `ExamenNegocio.Guardar`, que llama a `ExamenDatos.Guardar` y al procedimiento `pa_Examen_GuardarRespuesta`. Luego se incrementa el número de pregunta y se consulta `pa_Examen_Pregunta` a través de las mismas capas. La página enlaza las opciones y recupera la selección anterior.
+## Credenciales de acceso
 
-## Decisiones de diseño
+### Administrador
 
-1. **Separar responsabilidades.** La página maneja controles y eventos, mientras Negocio calcula la nota y Datos ejecuta SQL. Esto facilita localizar errores y modificar reglas sin cambiar toda la interfaz.
-2. **Usar procedimientos parametrizados.** Los valores se envían con `SqlParameter`, evitando construir instrucciones SQL mediante concatenación de entradas del usuario.
-3. **Conservar el contenido de cada intento.** `IntentoPregunta` e `IntentoOpcion` guardan una copia de las preguntas y opciones al iniciar el examen. Así, editar el banco no debería cambiar el contenido de un intento ya creado.
-4. **Proteger sesión y credenciales.** Las contraseñas se verifican mediante PBKDF2 con sal; `PaginaSegura` exige sesión y restringe las páginas administrativas según el rol.
-5. **Guardar respuestas y calcular la nota una sola vez por intento.** Se actualiza la selección por intento y pregunta, se verifica la pertenencia de la opción y se bloquea la modificación de intentos terminados. Negocio calcula `aciertos * 100 / total`, redondeado a dos decimales; la aprobación se establece desde 70.
+| Campo | Valor |
+|---|---|
+| Correo electrónico | admin@examen.cr |
+| Contraseña | Admin2026* |
 
-## Base de datos y motor
 
-El banco inicial contiene 20 preguntas. `Intento` registra usuario, inicio, fin y nota; `IntentoRespuesta` conserva las selecciones. `IntentoPregunta` e `IntentoOpcion` almacenan el contenido histórico. El índice filtrado de Respuesta impide más de una opción correcta y el inicio del examen verifica exactamente una correcta y al menos dos opciones por pregunta activa.
+## Instalación y ejecución
 
-Los procedimientos principales son `pa_Examen_Iniciar`, `pa_Examen_Pregunta`, `pa_Examen_GuardarRespuesta`, `pa_Examen_Conteo`, `pa_Examen_Finalizar`, `pa_Examen_Resultado` y `pa_Intento_Historial`. El historial recibe el usuario y consulta su rol en SQL Server; la versión anterior requería un parámetro adicional `@EsAdmin`.
-
+1. Descargar o clonar el repositorio.
+2. Contar con Visual Studio, .NET Framework 4.7.2, SQL Server Express y SQL Server Management Studio.
+3. Abrir el archivo `BaseDatos/ExamenDB.sql` en SQL Server Management Studio.
+4. Ejecutar el script para generar la base de datos, las tablas, los procedimientos almacenados y los datos iniciales.
+5. Abrir la solución `ExamenBase.sln` en Visual Studio.
+6. Verificar la cadena de conexión ubicada en el archivo `Web.config`.
+7. Ejecutar el proyecto mediante IIS Express o presionando F5.
+8. Iniciar sesión
